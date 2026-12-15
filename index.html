@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="IFIA: feedback-based environment adaptation for world-model planning. Anonymous research project page and simulation results.">
   <meta name="theme-color" content="#151b19">
-  <title>IFIA — I Found, I Adjust</title>
+  <title>IFIA — Feedback-Updated Environment Latents</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="site.js"></script>
 </head>
@@ -15,10 +15,10 @@
     <div class="shell header-inner">
       <a class="wordmark" href="#top" aria-label="IFIA, top of page"><span class="wordmark-icon" aria-hidden="true">I<span>·</span>A</span> IFIA</a>
       <nav class="desktop-nav" aria-label="Page sections">
-        <a href="#idea">Idea</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demos">Demos</a><a href="#paper">Paper</a>
+        <a href="#idea">Idea</a><a href="#method">Method</a><a href="#results">Results</a><a href="#protocol">Protocol</a><a href="#paper">Paper</a>
       </nav>
       <span class="header-status">Anonymous project page <span class="status-dot" aria-hidden="true"></span></span>
-      <details class="mobile-nav"><summary>Sections</summary><nav aria-label="Mobile page sections"><a href="#idea">Idea</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demos">Demos</a><a href="#paper">Paper</a></nav></details>
+      <details class="mobile-nav"><summary>Sections</summary><nav aria-label="Mobile page sections"><a href="#idea">Idea</a><a href="#method">Method</a><a href="#results">Results</a><a href="#protocol">Protocol</a><a href="#paper">Paper</a></nav></details>
     </div>
   </header>
 
@@ -27,24 +27,23 @@
       <div class="shell hero-grid">
         <div class="hero-copy">
           <p class="eyebrow light">World models <span>/</span> online adaptation <span>/</span> CEM-MPC</p>
-          <h1 id="hero-title">I FOUND,<br><em>I ADJUST.</em></h1>
-          <p class="hero-subtitle">The robot predicts outcomes, acts, observes feedback, updates its environment latent, and plans again.</p>
+          <h1 id="hero-title">PREDICT.<br><em>ACT. ADAPT.</em></h1>
+          <p class="hero-subtitle">A visual model-predictive controller updates an environment code from executed actions and replans toward an image goal.</p>
           <div class="hero-actions"><a class="button button-accent" href="#results">Explore results <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#method">See the method <span aria-hidden="true">↘</span></a></div>
-          <p class="hero-meta">IFIA · Anonymous research preview · Simulation results through 15 Dec 2026</p>
+          <p class="hero-meta">IFIA · Anonymous manuscript preview · Simulation results through 15 Dec 2026</p>
         </div>
-        <!-- MEDIA SLOT: replace with assets/teaser.mp4 or assets/teaser.webp after capture. -->
-        <div class="hero-media media-slot media-slot-dark" data-asset="assets/teaser.mp4" aria-label="Teaser video placeholder">
-          <span class="slot-corner">FIG. 01 / TEASER</span>
-          <div class="slot-center"><span class="slot-symbol" aria-hidden="true">◉</span><span>Overview video<br><small>Reserved for captured footage</small></span></div>
-          <span class="slot-caption">Action → outcome → updated model</span>
+        <div class="hero-media media-slot media-slot-dark" aria-label="Feedback loop diagram">
+          <span class="slot-corner">THE CLOSED LOOP</span>
+          <div class="slot-center"><span class="slot-symbol" aria-hidden="true">↻</span><span>Predict → act<br><small>Observe → update z → replan</small></span></div>
+          <span class="slot-caption">Frozen visual encoder and predictor · adapted environment code</span>
         </div>
       </div>
-      <div class="shell hero-bottom"><span>Prediction error becomes an adaptation signal.</span><span>Scroll to explore ↓</span></div>
+      <div class="shell hero-bottom"><span>Prediction error trains the code; executed success measures its value.</span><span>Scroll to explore ↓</span></div>
     </section>
 
     <section id="idea" class="section intro" aria-labelledby="idea-title">
       <div class="shell intro-grid"><p class="section-kicker">01 / The idea</p><div>
-        <h2 id="idea-title">A world model should <em>learn from the action it just took.</em></h2>
+        <h2 id="idea-title">Can executed feedback <em>improve the next decision?</em></h2>
         <p class="intro-lead">Hidden mass, friction, and other physical properties can make the same command produce different outcomes. IFIA represents this uncertainty with a compact environment variable <span class="math">z</span>. After each executed interaction, prediction error updates <span class="math">z</span>; the updated model scores the next actions in CEM-MPC.</p>
         <p class="intro-detail">The shared predictor is trained across physical conditions with alternating updates of model parameters and environment codes. At test time the predictor stays fixed. Only the environment code adapts from executed action–outcome pairs.</p>
       </div></div>
@@ -59,8 +58,6 @@
           <article class="loop-step" role="listitem"><span class="step-index">04 / ADAPT</span><div class="step-glyph" aria-hidden="true">Δz</div><h3>Update the code</h3><p>Minimize prediction error over allowed feedback, then replan with the updated code.</p></article>
         </div>
         <div class="equation-strip"><span>TRAIN</span><strong>alternate updates of shared predictor <i>F</i><sub>θ</sub> and condition code <i>z</i></strong><span class="equation-divider" aria-hidden="true"></span><span>TEST</span><strong>freeze <i>F</i><sub>θ</sub> · update <i>z</i> · replan</strong></div>
-        <!-- MEDIA SLOT: replace with assets/method-overview.svg or .png after making the final paper figure. -->
-        <div class="figure-slot media-slot" data-asset="assets/method-overview.svg" aria-label="Method figure placeholder"><span class="slot-corner">FIG. 02 / METHOD OVERVIEW</span><span class="slot-center">Final method figure reserved</span><span class="slot-caption">Observations, predictor, CEM, execution, and latent update</span></div>
       </div>
     </section>
 
@@ -93,35 +90,53 @@
             </tbody></table></div>
             <p>FetchSlide <strong>33→24/60</strong> and PushT <strong>49→42/60</strong> numerically decrease. Their 12-condition clustered intervals for the online–frozen differences include zero: [−31.7,+5.0] and [−26.7,+5.0] percentage points.</p>
           </div>
-          <div class="historical-alert"><span>HISTORICAL 15×5 / BEERPONG</span><strong>IFIA 186/225 <i>vs</i> Context Frozen 189/225</strong><small>A stronger feedback-free Context baseline exceeds IFIA here by three successes.</small></div>
-          <details class="data-details"><summary>Context results on the 12×5 new-condition test <span aria-hidden="true">↘</span></summary><div class="table-scroll"><table><caption>Independent new-condition expansion, success count out of 60 goals per row.</caption><thead><tr><th scope="col">Task</th><th scope="col">IFIA frozen</th><th scope="col">IFIA online</th><th scope="col">Context fixed</th></tr></thead><tbody><tr><th scope="row">Reacher</th><td>56</td><td>56</td><td>53</td></tr><tr><th scope="row">BeerPong</th><td>54</td><td>55</td><td>47</td></tr><tr><th scope="row">FetchSlide e18</th><td>33</td><td>24</td><td>34</td></tr><tr><th scope="row">PushT</th><td>49</td><td>42</td><td>44</td></tr></tbody></table></div><p>PushT also has a recent-feedback Context result of 37/60. The other three tasks have no recent-feedback Context run here. This new-condition test is separate from the historical 225-goal suites and the two image-goal tasks.</p></details>
-          <details class="data-details"><summary>Historical 5×15 suite: all four tasks <span aria-hidden="true">↘</span></summary><div class="table-scroll"><table><caption>Historical first-run successes, 225 goals per task. The comparator is Context Frozen.</caption><thead><tr><th scope="col">Task</th><th scope="col">IFIA online</th><th scope="col">Context Frozen</th></tr></thead><tbody><tr><th scope="row">Reacher</th><td>223</td><td>213</td></tr><tr><th scope="row">BeerPong</th><td>194</td><td>190</td></tr><tr><th scope="row">FetchSlide e18</th><td>151</td><td>141</td></tr><tr><th scope="row">PushT</th><td>169</td><td>167</td></tr></tbody></table></div><p>BeerPong's older donor-based Context variant scored 167/225 under a different donor protocol; the table uses the stronger 190/225 Context Frozen comparator. The 5×15 history and the independent 12×5 new-condition expansion have different conditions and goals.</p></details>
+          <details class="data-details" open><summary>Historical complete-system benchmarks (paper Table 3) <span aria-hidden="true">↘</span></summary>
+            <div class="table-scroll"><table><caption>Successes /225 per row. Two separate sequential evaluation lists; task-specific donor and code rules. Context/AdaJEPA/OpTTA are locally transferred baselines using separately trained checkpoints.</caption>
+              <thead><tr><th scope="col">Task</th><th scope="col">Sequence</th><th scope="col">IFIA</th><th scope="col">Context frozen</th><th scope="col">Context + AdaJEPA</th><th scope="col">Context + OpTTA</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Reacher</th><td>15×5</td><td>225</td><td>206</td><td>202</td><td>192</td></tr>
+                <tr><th scope="row">BeerPong</th><td>15×5</td><td>186</td><td>189</td><td>171</td><td>147</td></tr>
+                <tr><th scope="row">FetchSlide e18</th><td>15×5</td><td>145</td><td>127</td><td>114</td><td>83</td></tr>
+                <tr><th scope="row">PushT</th><td>15×5</td><td>168</td><td>154</td><td>150</td><td>136</td></tr>
+                <tr><th scope="row">Reacher</th><td>5×15</td><td>223</td><td>213</td><td>209</td><td>185</td></tr>
+                <tr><th scope="row">BeerPong</th><td>5×15</td><td>194</td><td>190</td><td>166</td><td>120</td></tr>
+                <tr><th scope="row">FetchSlide e18</th><td>5×15</td><td>151</td><td>141</td><td>89</td><td>52</td></tr>
+                <tr><th scope="row">PushT</th><td>5×15</td><td>169</td><td>167</td><td>152</td><td>119</td></tr>
+              </tbody></table></div>
+            <p>IFIA leads the frozen Context score in seven of eight rows; BeerPong 15×5 trails by 3/225. These are complete-system comparisons: architectures, training budgets, donor arrangements and latent lifecycle differ. They do not isolate the effect of updating z. The 225-query lists are not established as exact copies of the official PhysiCalWorld manifest.</p>
+          </details>
+          <details class="data-details"><summary>Matched IFIA donor-once update ablation <span aria-hidden="true">↘</span></summary>
+            <div class="table-scroll"><table><caption>Frozen → online success /225, same IFIA checkpoint and initial donor. This is distinct from the historical cross-model table.</caption>
+              <thead><tr><th scope="col">Task</th><th scope="col">15×5</th><th scope="col">5×15</th></tr></thead><tbody>
+                <tr><th scope="row">Reacher</th><td>225 → 225</td><td>222 → 222</td></tr>
+                <tr><th scope="row">BeerPong</th><td>175 → 188</td><td>181 → 200</td></tr>
+                <tr><th scope="row">FetchSlide e18</th><td>118 → 142</td><td>80 → 143</td></tr>
+                <tr><th scope="row">PushT</th><td>170 → 156</td><td>170 → 170</td></tr>
+              </tbody></table></div>
+            <p>The one-donor sequence continues to carry z between goals; PushT loses 14/225 on 15×5. These rows are separate from the 12×5 unseen-physics stress test above. A final-code retest on seen or same-environment new goals measures a different quantity from the sequential online success shown here.</p>
+          </details>
+          <details class="data-details"><summary>All six policies on the sealed image-goal suite <span aria-hidden="true">↘</span></summary>
+            <div class="table-scroll"><table><caption>Successes /72 per row; 12 held-out physical conditions, shared between fixed and shifted start layers.</caption><thead><tr><th scope="col">Task / start</th><th scope="col">IFIA frozen</th><th scope="col">Goal-local</th><th scope="col">Carry-current</th><th scope="col">Carry-history</th><th scope="col">Context fixed</th><th scope="col">Context latest</th></tr></thead><tbody>
+            <tr><th scope="row">Push Bar / fixed</th><td>56</td><td>66</td><td>68</td><td>65</td><td>60</td><td>61</td></tr>
+            <tr><th scope="row">Push Bar / shifted</th><td>30</td><td>58</td><td>62</td><td>58</td><td>28</td><td>33</td></tr>
+            <tr><th scope="row">SlideBrick / fixed</th><td>43</td><td>55</td><td>56</td><td>60</td><td>44</td><td>47</td></tr>
+            <tr><th scope="row">SlideBrick / shifted</th><td>10</td><td>32</td><td>34</td><td>29</td><td>19</td><td>15</td></tr>
+            </tbody></table></div><p>Goal-local resets to the shared donor code at each goal. Carry-current carries z but uses only this goal's feedback; carry-history also reuses prior executed feedback. Carry adds only +2, +4, +1, +2 final successes over goal-local, and replay has no consistent benefit. Push Bar shifted starts show a later-goal first-push advantage for carry-current (30/60 vs 16/60), an additional outcome rather than the prespecified cross-model comparison.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <section id="demos" class="section demos-section" aria-labelledby="demos-title"><div class="shell"><div class="section-heading"><p class="section-kicker">05 / Visuals</p><h2 id="demos-title">See the loop <em>in motion.</em></h2><p>Video and task images will be captured from the frozen experiment runs. These reserved panels make the page ready for the final media.</p></div><div class="demo-grid">
-      <article class="demo-card"><!-- MEDIA SLOT: assets/pushbar-demo.mp4 --><div class="demo-video media-slot" data-asset="assets/pushbar-demo.mp4" aria-label="Push Bar demonstration video placeholder"><span class="slot-corner">DEMO 01</span><span class="slot-center"><span class="play-symbol" aria-hidden="true">▶</span> Push Bar video</span><span class="slot-caption">Image goal · hidden center of mass · online replanning</span></div><div class="demo-caption"><h3>Push Bar</h3><p>Change the hidden mass. Plan contact position and push distance from the observed outcome.</p></div></article>
-      <article class="demo-card"><!-- MEDIA SLOT: assets/slidebrick-demo.mp4 --><div class="demo-video media-slot" data-asset="assets/slidebrick-demo.mp4" aria-label="SlideBrick demonstration video placeholder"><span class="slot-corner">DEMO 02</span><span class="slot-center"><span class="play-symbol" aria-hidden="true">▶</span> SlideBrick video</span><span class="slot-caption">Image goal · hidden friction · online replanning</span></div><div class="demo-caption"><h3>SlideBrick</h3><p>Infer the surface response from pushes, then refine the action toward the goal image.</p></div></article>
-    </div>
-    <div class="image-examples"><h3>Image-goal examples</h3><p>Start observation, independently generated goal image, and the executed outcome. Frames are intentionally empty until captured from recorded runs.</p>
-      <div class="stills-grid">
-        <div class="stills-card"><h4>Push Bar</h4><div class="stills-row">
-          <!-- MEDIA SLOT: assets/pushbar-start.webp --><div class="image-slot media-slot" data-asset="assets/pushbar-start.webp" aria-label="Push Bar start observation placeholder"><span class="slot-center">START</span></div>
-          <!-- MEDIA SLOT: assets/pushbar-goal.webp --><div class="image-slot media-slot" data-asset="assets/pushbar-goal.webp" aria-label="Push Bar independent goal image placeholder"><span class="slot-center">GOAL</span></div>
-          <!-- MEDIA SLOT: assets/pushbar-outcome.webp --><div class="image-slot media-slot" data-asset="assets/pushbar-outcome.webp" aria-label="Push Bar executed outcome placeholder"><span class="slot-center">OUTCOME</span></div>
-        </div></div>
-        <div class="stills-card"><h4>SlideBrick</h4><div class="stills-row">
-          <!-- MEDIA SLOT: assets/slidebrick-start.webp --><div class="image-slot media-slot" data-asset="assets/slidebrick-start.webp" aria-label="SlideBrick start observation placeholder"><span class="slot-center">START</span></div>
-          <!-- MEDIA SLOT: assets/slidebrick-goal.webp --><div class="image-slot media-slot" data-asset="assets/slidebrick-goal.webp" aria-label="SlideBrick independent goal image placeholder"><span class="slot-center">GOAL</span></div>
-          <!-- MEDIA SLOT: assets/slidebrick-outcome.webp --><div class="image-slot media-slot" data-asset="assets/slidebrick-outcome.webp" aria-label="SlideBrick executed outcome placeholder"><span class="slot-center">OUTCOME</span></div>
-        </div></div>
+    <section id="protocol" class="section demos-section" aria-labelledby="protocol-title"><div class="shell"><div class="section-heading"><p class="section-kicker">05 / Protocol</p><h2 id="protocol-title">How the comparison <em>was made.</em></h2><p>Two simulator image-goal tasks. All six policies share the task goal, initial state, one executed donor and candidate seeds within each physical condition and start layer.</p></div>
+      <div class="demo-grid">
+        <article class="demo-card"><div class="demo-caption"><h3>Push Bar</h3><p>Hidden center of mass; choose contact position and push distance. Success: visible center within 15 mm and unsigned angle within 5°.</p></div></article>
+        <article class="demo-card"><div class="demo-caption"><h3>SlideBrick</h3><p>Hidden surface friction; choose contact position and push distance. Success: visible center within 2 px and unsigned angle within 2°.</p></div></article>
       </div>
-    </div>
-    <div class="additional-media"><p class="micro-kicker">ADDITIONAL TASK MEDIA / RESERVED</p><div><span data-asset="assets/reacher-demo.mp4">Reacher <b>↗</b></span><span data-asset="assets/beerpong-demo.mp4">BeerPong <b>↗</b></span><span data-asset="assets/fetchslide-demo.mp4">FetchSlide <b>↗</b></span><span data-asset="assets/pusht-demo.mp4">PushT <b>↗</b></span></div></div></div></section>
+      <div class="image-examples"><h3>Evaluation details</h3><p>Five training physical conditions per task, 1,024 executed pushes per condition. The sealed suite uses 12 new conditions per task (eight interpolation, four extrapolation), each with six goals at a fixed and a shifted visible start. The same 12 conditions appear in both layers. Each goal permits at most ten pushes, with full snapshot restoration between attempts and CEM 64 candidates × 4 rounds. Goal-producing actions and candidate ground-truth futures remain hidden from the planner.</p><p>The context baseline was trained on the same task pushes but uses a different architecture and selected training budget. The prespecified cross-model comparison is IFIA goal-local against Context-latest. Cluster intervals resample the 12 physical conditions; 72 goals in a row are not independent physics samples.</p></div>
+    </div></section>
 
-    <section id="paper" class="section paper-section" aria-labelledby="paper-title"><div class="shell paper-grid"><div><p class="section-kicker">06 / Manuscript &amp; release</p><h2 id="paper-title">Built for <em>inspection.</em></h2></div><div><p>The manuscript reports the training protocol, paired baselines, adaptation ablations, and the new-condition stress test. Figures and demonstration videos are reserved until the corresponding media is captured.</p><div class="release-list"><span>Paper <b id="paper-file-status">Draft in preparation</b></span><span>Code &amp; data <b>Release pending</b></span><span>Demonstrations <b>Media pending</b></span></div><p class="paper-note">This anonymous page reports simulation results. It does not claim a completed real-robot evaluation or reproduce the official SCOUT benchmark.</p></div></div></section>
+    <section id="paper" class="section paper-section" aria-labelledby="paper-title"><div class="shell paper-grid"><div><p class="section-kicker">06 / Manuscript &amp; release</p><h2 id="paper-title">Built for <em>inspection.</em></h2></div><div><p>The manuscript reports the training protocol, paired baselines, adaptation ablations, and the new-condition stress test. Figures and demonstration videos will be added when verified assets are available.</p><div class="release-list"><span>Paper <b id="paper-file-status">Draft in preparation</b></span><span>Code &amp; data <b>Release pending</b></span><span>Real-robot tests <b>Not reported</b></span></div><p class="paper-note">This anonymous page reports simulation results. The two image-goal tasks modify the SCOUT simulator workspace; these scores are not official SCOUT benchmarks. No real-robot result is reported.</p></div></div></section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>IFIA / I Found, I Adjust</span><span>Anonymous research project · Results snapshot: 15 Dec 2026</span><a href="#top">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>IFIA / Feedback-Updated Environment Latents</span><span>Anonymous research project · Results snapshot: 15 Dec 2026</span><a href="#top">Back to top ↑</a></div></footer>
 </body>
 </html>
